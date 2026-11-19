@@ -4,7 +4,7 @@
   <link rel="manifest" href="./manifest.json">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MicroTask Accounting - Corporate Africa</title>
+  <title>MicroTask Accounting - Corporate Asia (v7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Animation Confettis -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -128,13 +128,17 @@
           <button type="button" onclick="switchTab('profile')" title="Mon Profil" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950 flex items-center justify-center text-emerald-400 font-black text-xl border border-emerald-500/40 shrink-0 shadow-inner hover:bg-slate-800 transition active:scale-95">M</button>
           <div>
             <h1 class="text-sm sm:text-xl font-black tracking-wide text-white leading-tight">
-              MicroTask <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent glitch-hover">Africa</span>
+              MicroTask <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent glitch-hover">Asia</span> <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded-md align-middle">v7</span>
             </h1>
-            <p id="t_headerSubtitle" class="text-[10px] sm:text-xs text-slate-300 font-semibold">Terminal d'Audit Sécurisé</p>
+            <p id="t_headerSubtitle" class="text-[10px] sm:text-xs text-slate-300 font-semibold">Terminal d'Audit Sécurisé - Asie Pacifique</p>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="resetAppCacheAndReload()" aria-label="Purger le cache" class="hidden sm:flex bg-slate-800 hover:bg-rose-950/60 text-rose-400 border border-rose-500/30 p-2 rounded-xl text-xs font-black items-center gap-1 transition active:scale-95" title="Réinitialiser / Purger le cache v7">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+
           <button type="button" onclick="switchTab('inbox')" aria-label="Messagerie" class="hidden sm:flex relative bg-slate-800 hover:bg-slate-700 text-indigo-400 border border-indigo-500/30 p-2 rounded-xl text-xs font-black items-center transition active:scale-95" title="Messagerie Interne">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             <span id="unreadBadge" class="absolute -top-1 -right-1 flex h-3 w-3">
@@ -165,8 +169,8 @@
 
       <div class="flex items-center justify-between gap-2 bg-slate-950 p-2 rounded-2xl border border-slate-800">
         <nav class="hidden sm:flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 shrink-0 gap-1 overflow-x-auto no-scrollbar">
-          <button id="navDashboardBtn" type="button" onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-black transition-all bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-md">Audit</button>
-          <button id="navMarocBtn" type="button" onclick="switchTab('maroc')" class="px-3 py-1.5 rounded-lg text-xs font-black text-slate-300 hover:text-white transition flex items-center gap-1"><span class="text-lg leading-none">🇲🇦</span> Hub Maroc</button>
+          <button id="navDashboardBtn" type="button" onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-black transition-all bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-md">Audit Asie</button>
+          <button id="navMarocBtn" type="button" onclick="switchTab('maroc')" class="px-3 py-1.5 rounded-lg text-xs font-black text-slate-300 hover:text-white transition flex items-center gap-1"><span class="text-lg leading-none">🌏</span> Hub APAC</button>
           <button id="navSpecialBtn" type="button" onclick="switchTab('special')" class="px-3 py-1.5 rounded-lg text-xs font-black text-slate-300 hover:text-white transition">Spéciales</button>
           <button id="navInboxBtn" type="button" onclick="switchTab('inbox')" class="px-3 py-1.5 rounded-lg text-xs font-black text-slate-300 hover:text-white transition">Boîte de réception</button>
           <button id="navEvaluationBtn" type="button" onclick="switchTab('evaluation')" class="px-3 py-1.5 rounded-lg text-xs font-black text-slate-300 hover:text-white transition">Évaluation</button>
@@ -176,7 +180,7 @@
         <div class="flex items-center justify-between w-full sm:w-auto gap-3.5 text-right rtl:text-left pr-1 rtl:pr-0 rtl:pl-1">
           <div class="text-left rtl:text-right sm:text-right rtl:sm:text-left">
             <span id="t_labelValide" class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-extrabold block leading-none">Validé</span>
-            <span id="soldeDisplay" class="text-sm sm:text-lg font-black text-emerald-400 transition-all duration-300">2 733,27 $</span>
+            <span id="soldeDisplay" class="text-sm sm:text-lg font-black text-emerald-400 transition-all duration-300">2 955,33 $</span>
           </div>
           <div class="border-l border-slate-800 pl-3 rtl:border-l-0 rtl:border-r rtl:pr-3">
             <span id="t_labelAttente" class="text-[10px] sm:text-xs uppercase tracking-wider text-amber-300 font-extrabold block leading-none">En Attente</span>
@@ -192,14 +196,13 @@
       
       <div class="whitespace-nowrap animate-ticker text-[10px] sm:text-xs font-mono font-bold text-slate-300 flex w-max hover:[animation-play-state:paused]">
         <div class="flex gap-8 px-4">
-          <span><span class="text-emerald-400 font-black">★ INFO:</span> Nouveaux portefeuilles d'audit déployés avec succès.</span>
-          <span><span class="text-emerald-400">▲ JSE: SHP</span> +2.14%</span>
-          <span><span class="text-amber-400">⚠️ FLASH BAM:</span> Bank Al-Maghrib confirme ses objectifs d'inflation</span>
-          <span><span class="text-emerald-400">▲ NSE: KCB</span> +1.42%</span>
-          <span><span class="text-rose-400">▼ JSE: SOL</span> -0.90%</span>
-          <span><span class="text-emerald-400">▲ MASI: CMA</span> +2.80% suite aux résultats Q3 record</span>
-          <span><span class="text-emerald-400">▲ EGX: FWRY</span> +1.10%</span>
-          <span><span class="text-emerald-400">▲ JSE: ABG</span> +0.65%</span>
+          <span><span class="text-emerald-400 font-black">★ VERSION v7:</span> Cache purgé & portefeuilles Asie-Pacifique déployés.</span>
+          <span><span class="text-emerald-400">▲ TSE: 7203 (Toyota)</span> +1.92%</span>
+          <span><span class="text-emerald-400">▲ KRX: 005930 (Samsung)</span> +2.45%</span>
+          <span><span class="text-emerald-400">▲ HKEX: 0700 (Tencent)</span> +3.10%</span>
+          <span><span class="text-emerald-400">▲ TWSE: 2330 (TSMC)</span> +2.78%</span>
+          <span><span class="text-emerald-400">▲ SGX: D05 (DBS Group)</span> +1.15%</span>
+          <span><span class="text-amber-400">⚠️ FLASH APAC:</span> Sauvegarde automatique locale active pour vos saisies.</span>
         </div>
       </div>
     </div>
@@ -207,26 +210,26 @@
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-4 sm:mt-6 flex-1 w-full relative z-10 space-y-6">
 
-    <!-- BANNIÈRE DE SUSPENSION DES RETRAITS -->
-    <div class="bg-gradient-to-r from-amber-950/40 via-amber-900/30 to-slate-900/90 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl relative overflow-hidden">
-      <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+    <!-- NOTIFICATION DE RETRAIT DE 100 USD -->
+    <div class="bg-gradient-to-r from-emerald-950/50 via-teal-900/30 to-slate-900/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
       <div class="flex items-center gap-3.5 text-left rtl:text-right relative z-10">
-        <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 text-xl font-black shadow-inner">
-          ⚠️
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0 text-xl font-black shadow-inner">
+          💵
         </div>
         <div>
-          <h2 class="text-sm sm:text-base font-black text-white">Avis de sécurité : Suspension temporaire des retraits</h2>
-          <p class="text-xs text-slate-300 mt-0.5">Les retraits sont <strong>temporairement suspendus</strong> à cause de problèmes de sécurité au niveau de la plateforme Binance. Nos équipes techniques travaillent en étroite collaboration pour rétablir les services dans les plus brefs délais.</p>
+          <h2 class="text-sm sm:text-base font-black text-white">Notification : Effectuer un retrait de 100 USD</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Le retrait du <strong>07/11</strong> a été annulé et remboursé. Solde validé actuel : <strong class="text-emerald-400">2 955,33 $</strong>. Il vous est demandé d'effectuer un retrait de <strong>100 USD</strong>.</p>
         </div>
       </div>
-      <div class="bg-amber-500/10 border border-amber-500/30 text-amber-300 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 relative z-10 text-center">
-        Maintenance en cours
-      </div>
+      <button type="button" onclick="openWithdrawChoiceModal()" class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 relative z-10 text-center shadow-md shadow-emerald-500/20 transition active:scale-95">
+        Retirer 100 USD
+      </button>
     </div>
 
     <div class="bg-slate-900/90 backdrop-blur-xl p-3.5 rounded-2xl border border-slate-800 shadow-xl space-y-2" id="globalProgressContainer">
       <div class="flex justify-between items-center text-xs font-black">
-        <span class="text-slate-300 uppercase tracking-wider" id="t_globalProgressLabel">Progression Globale des Audits</span>
+        <span class="text-slate-300 uppercase tracking-wider" id="t_globalProgressLabel">Progression Globale des Audits Asie</span>
         <span id="globalProgressText" class="text-emerald-400 font-mono">0 / 20</span>
       </div>
       <div class="w-full bg-slate-950 h-2.5 rounded-full overflow-hidden border border-slate-800">
@@ -243,7 +246,7 @@
           <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-3">
             <div>
               <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">Aballagh Abderrahim</h2>
-              <p class="text-sm text-slate-400 font-mono font-bold mt-1">ID: MTE-AUD-8206</p>
+              <p class="text-sm text-slate-400 font-mono font-bold mt-1">ID: MTE-AUD-8206 • Cache v7</p>
             </div>
             <span class="px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
@@ -252,7 +255,7 @@
           </div>
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div class="flex items-center justify-center sm:justify-start gap-2 text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800">
-              <span class="text-lg">🌍</span> <span class="font-bold">Maroc, Région (EMEA)</span>
+              <span class="text-lg">🌏</span> <span class="font-bold">Zone d'Audit : Asie-Pacifique (APAC)</span>
             </div>
             <div class="flex items-center justify-center sm:justify-start gap-2 text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800">
               <span class="text-lg">📅</span> <span class="font-bold">Membre depuis le 25 juillet 2026</span>
@@ -272,10 +275,10 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center text-xs font-bold text-slate-300 mb-1">
                 <span>Plafonds de retrait mensuel</span>
-                <span class="text-emerald-400 font-mono">2 733$ / 10 000$</span>
+                <span class="text-emerald-400 font-mono">2 955$ / 10 000$</span>
               </div>
               <div class="w-full bg-slate-950 h-2.5 rounded-full overflow-hidden border border-slate-800">
-                <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full" style="width: 27.33%"></div>
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full" style="width: 29.55%"></div>
               </div>
             </div>
 
@@ -309,7 +312,7 @@
           <div class="bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
             <h3 class="text-base font-black text-white flex items-center gap-2 border-b border-slate-800 pb-3">
               <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              Préférences & Sécurité
+              Préférences & Cache v7
             </h3>
             
             <div class="grid grid-cols-2 gap-4">
@@ -330,6 +333,10 @@
                 </select>
               </div>
             </div>
+
+            <button type="button" onclick="resetAppCacheAndReload()" class="w-full py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-xl text-xs font-black transition">
+              Purger le cache v7 et réinitialiser les sociétés d'Asie
+            </button>
           </div>
 
           <div class="bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
@@ -351,7 +358,7 @@
           <div class="flex justify-between items-center">
             <h2 class="text-xs sm:text-base font-black text-white flex items-center gap-2">
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 012-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-              <span id="t_missionsTitle">Missions d'Audit (M1 à M10 - Pan-Africa)</span>
+              <span id="t_missionsTitle">Missions d'Audit (M1 à M10 - Sociétés d'Asie)</span>
             </h2>
             <span id="completedNewCount" class="text-xs sm:text-sm font-black text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 rounded-full shadow-inner">0/10 Envoyées</span>
           </div>
@@ -369,8 +376,8 @@
           
           <div class="flex justify-between items-center relative z-10">
             <h2 class="text-xs sm:text-base font-black text-white flex items-center gap-2">
-              <span class="text-lg leading-none">🇲🇦</span>
-              <span id="t_marocTitle">Missions Nationales (MASI - Hub Maroc)</span>
+              <span class="text-lg leading-none">🌏</span>
+              <span id="t_marocTitle">Missions Régionales (APAC & ASEAN - Asie)</span>
             </h2>
             <span id="completedMarocCount" class="text-xs sm:text-sm font-black text-red-300 bg-red-500/20 border border-red-500/30 px-3 py-1 rounded-full shadow-inner">0/5 Envoyées</span>
           </div>
@@ -386,7 +393,7 @@
           <div class="flex justify-between items-center">
             <h2 class="text-xs sm:text-base font-black text-white flex items-center gap-2">
               <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-              <span id="t_specialTitle">Missions Spéciales (ESG, Fintech & Logistique - 40$ à 100$)</span>
+              <span id="t_specialTitle">Missions Spéciales Asie (ESG, Fintech & Logistique - 90$ à 140$)</span>
             </h2>
             <span id="completedSpecialCount" class="text-xs sm:text-sm font-black text-teal-300 bg-teal-500/20 border border-teal-500/30 px-3 py-1 rounded-full shadow-inner">0/5 Envoyées</span>
           </div>
@@ -437,19 +444,20 @@
     </div>
 
     <div id="transactionsView" class="hidden space-y-4">
-      <div class="bg-gradient-to-r from-amber-950/40 via-amber-900/30 to-slate-900/90 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl mb-4">
+      <!-- NOTIFICATION DE RETRAIT DE 100 USD -->
+      <div class="bg-gradient-to-r from-emerald-950/50 via-teal-900/30 to-slate-900/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl mb-4">
         <div class="flex items-center gap-3.5 text-left rtl:text-right">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 text-xl font-black shadow-inner">
-            ⚠️
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0 text-xl font-black shadow-inner">
+            💵
           </div>
           <div>
-            <h3 class="text-sm sm:text-base font-black text-white">Suspension temporaire des retraits</h3>
-            <p class="text-xs text-slate-300 mt-0.5">En raison de problèmes de sécurité sur la plateforme <strong>Binance</strong>, les retraits sont temporairement suspendus. Nous vous tiendrons informés dès le rétablissement du service.</p>
+            <h3 class="text-sm sm:text-base font-black text-white">Demande : Effectuer un retrait de 100 USD</h3>
+            <p class="text-xs text-slate-300 mt-0.5">Votre retrait du <strong>07/11</strong> a été annulé et remboursé. Veuillez effectuer un retrait de <strong>100 USD</strong>.</p>
           </div>
         </div>
-        <div class="bg-amber-500/10 border border-amber-500/30 text-amber-300 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 text-center">
-          Sécurité renforcée
-        </div>
+        <button type="button" onclick="openWithdrawChoiceModal()" class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 text-center shadow-md shadow-emerald-500/20 transition active:scale-95">
+          Retirer 100 USD
+        </button>
       </div>
 
       <div class="bg-slate-900/90 backdrop-blur-xl p-4 rounded-2xl border border-slate-800 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
@@ -526,7 +534,7 @@
           <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-black text-sm">M</div>
           <div>
             <h2 class="text-xs sm:text-sm font-black text-white uppercase tracking-wider">Certificat d'Audit Officiel</h2>
-            <p class="text-[10px] text-emerald-400 font-bold">MicroTask Corporate Africa</p>
+            <p class="text-[10px] text-emerald-400 font-bold">MicroTask Corporate Asia (v7)</p>
           </div>
         </div>
         <div class="flex items-center gap-2 print-hidden">
@@ -540,9 +548,9 @@
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 bg-slate-900 rounded-2xl border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-black text-2xl shadow-md shrink-0">M</div>
             <div>
-              <span id="certSectionBadge" class="text-[10px] font-black uppercase text-teal-400 tracking-wider bg-teal-500/10 px-2.5 py-1 rounded-full border border-teal-500/20">Mission Classique</span>
+              <span id="certSectionBadge" class="text-[10px] font-black uppercase text-teal-400 tracking-wider bg-teal-500/10 px-2.5 py-1 rounded-full border border-teal-500/20">Mission Classique Asie</span>
               <h3 id="certCompanyName" class="text-lg sm:text-xl font-black text-white mt-1 leading-tight">Entreprise Auditée</h3>
-              <p id="certCompanyCode" class="text-xs text-slate-400 font-mono font-bold mt-0.5">REF: MTE-AUDIT</p>
+              <p id="certCompanyCode" class="text-xs text-slate-400 font-mono font-bold mt-0.5">REF: MTE-AUDIT-ASIA</p>
             </div>
           </div>
           <div class="text-right rtl:text-left bg-slate-950/80 p-3 rounded-xl border border-slate-800 w-full sm:w-auto">
@@ -595,7 +603,7 @@
           </div>
           <div class="text-sm text-slate-800 leading-relaxed font-contract space-y-4 text-justify">
             <p><strong>ENTRE LES SOUSSIGNÉS :</strong></p>
-            <p>La société <strong>MicroTask Africa Treasury Ltd</strong>... d'une part,</p>
+            <p>La société <strong>MicroTask Asia Treasury Ltd</strong>... d'une part,</p>
             <p>Et <strong>Monsieur Aballagh Abderrahim</strong> (ID : MTE-AUD-8206)... d'autre part.</p>
           </div>
         </div>
@@ -734,7 +742,7 @@
             <label class="text-slate-300 font-bold">Montant à retirer ($ USD)</label>
             <button type="button" onclick="setBankAmountMax()" class="text-[11px] font-black text-emerald-400 hover:underline">Max disponible</button>
           </div>
-          <input type="number" inputmode="decimal" id="bankAmount" min="10" step="0.01" required placeholder="0.00" oninput="updateWithdrawSummary()" class="w-full bg-slate-950 border border-slate-700 text-emerald-400 font-black rounded-xl p-3 outline-none focus:border-emerald-500">
+          <input type="number" inputmode="decimal" id="bankAmount" min="10" step="0.01" required placeholder="100.00" oninput="updateWithdrawSummary()" class="w-full bg-slate-950 border border-slate-700 text-emerald-400 font-black rounded-xl p-3 outline-none focus:border-emerald-500">
         </div>
         <div id="dynamicMethodFields" class="space-y-2"></div>
         <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1.5 text-xs">
@@ -755,11 +763,11 @@
   <div class="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 px-1 py-3 flex justify-around items-center shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
     <button id="mobNavDashboardBtn" onclick="switchTab('dashboard')" class="flex flex-col items-center gap-1 text-emerald-400 transition active:scale-95">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 012-2M9 5a2 2 0 012 2"/></svg>
-      <span class="text-[9px] font-bold">Audit</span>
+      <span class="text-[9px] font-bold">Audit Asie</span>
     </button>
     <button id="mobNavMarocBtn" onclick="switchTab('maroc')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition active:scale-95">
-      <span class="text-lg leading-none h-5">🇲🇦</span>
-      <span class="text-[9px] font-bold">Maroc</span>
+      <span class="text-lg leading-none h-5">🌏</span>
+      <span class="text-[9px] font-bold">APAC</span>
     </button>
     <button id="mobNavSpecialBtn" onclick="switchTab('special')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition active:scale-95">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
@@ -782,14 +790,55 @@
   </div>
 
   <script>
+    const APP_VERSION = 'v7_asia';
+    const STORAGE_KEYS = {
+      version: 'audit_app_version',
+      withdrawals: `audit_withdrawals_${APP_VERSION}`,
+      missions: `audit_missions_${APP_VERSION}`,
+      special: `audit_special_missions_${APP_VERSION}`,
+      maroc: `audit_maroc_missions_${APP_VERSION}`,
+      solde: `audit_solde_valide_usd_${APP_VERSION}`,
+      inbox: `audit_inbox_${APP_VERSION}`
+    };
+
+    function purgeOldCaches() {
+      try {
+        const currentVer = localStorage.getItem(STORAGE_KEYS.version);
+        if (currentVer !== APP_VERSION) {
+          const keysToRemove = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('audit_') && !k.endsWith(`_${APP_VERSION}`) && k !== STORAGE_KEYS.version) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(k => localStorage.removeItem(k));
+          localStorage.setItem(STORAGE_KEYS.version, APP_VERSION);
+        }
+      } catch (e) {}
+    }
+
+    function resetAppCacheAndReload() {
+      try {
+        Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('audit_')) localStorage.removeItem(k);
+        }
+      } catch (e) {}
+      window.location.reload();
+    }
+
+    purgeOldCaches();
+
     let currentLanguage = 'fr';
     let currentSelectedMethod = 'bank';
-    let lastSoldeValideUSD = 0;
+    let lastSoldeValideUSD = 2955.33;
     let lastSoldeEnAttenteUSD = 0;
 
     const translations = {
       fr: {
-        headerSubtitle: "Terminal d'Audit Sécurisé", navAudit: "Audit", navSpecial: "Spéciales", navWithdrawals: "Retraits", navEvaluation: "Évaluation", labelValide: "Validé", labelAttente: "En Attente", btnWithdrawTop: "Retirer", missionsTitle: "Missions d'Audit (M1 à M10 - Pan-Africa)", specialTitle: "Missions Spéciales (ESG, Fintech & Logistique - 40$ à 100$)", sentCount: "{done}/10 Envoyées", specialSentCount: "{done}/5 Envoyées", marocSentCount: "{done}/5 Envoyées", globalProgressLabel: "Progression Globale des Audits", btnSaveLock: "Sauvegarder & Verrouiller", btnLockSubmit: "Valider & Envoyer (+{amount})", btnUnlock: "Modifier le rapport", reportLockedTitle: "Rapport Verrouillé", reportCompletedTitle: "Rapport Transmis & Verrouillé", btnGenCertificate: "Générer la Fiche d'Audit & Export PDF", txTitle: "Transactions & Retraits", txSubtitle: "Cliquez sur une opération pour afficher son avis officiel certifié", btnNewWithdraw: "Retrait", txPendingLabel: "En Attente", txBankLabel: "Banque Principale", txBeneficiaryLabel: "Bénéficiaire Principal", txJournalTitle: "Journal d'Opérations Bancaires", txNoticeBadge: "Avis certifiés avec QR Code"
+        headerSubtitle: "Terminal d'Audit Sécurisé - Asie Pacifique", navAudit: "Audit Asie", navSpecial: "Spéciales", navWithdrawals: "Retraits", navEvaluation: "Évaluation", labelValide: "Validé", labelAttente: "En Attente", btnWithdrawTop: "Retirer", missionsTitle: "Missions d'Audit (M1 à M10 - Sociétés d'Asie)", specialTitle: "Missions Spéciales Asie (ESG, Fintech & Logistique - 90$ à 140$)", sentCount: "{done}/10 Envoyées", specialSentCount: "{done}/5 Envoyées", marocSentCount: "{done}/5 Envoyées", globalProgressLabel: "Progression Globale des Audits Asie", btnSaveLock: "Sauvegarder & Verrouiller", btnLockSubmit: "Valider & Envoyer (+{amount})", btnUnlock: "Modifier le rapport", reportLockedTitle: "Rapport Verrouillé", reportCompletedTitle: "Rapport Transmis & Verrouillé", btnGenCertificate: "Générer la Fiche d'Audit & Export PDF", txTitle: "Transactions & Retraits", txSubtitle: "Cliquez sur une opération pour afficher son avis officiel certifié", btnNewWithdraw: "Retrait", txPendingLabel: "En Attente", txBankLabel: "Banque Principale", txBeneficiaryLabel: "Bénéficiaire Principal", txJournalTitle: "Journal d'Opérations Bancaires", txNoticeBadge: "Avis certifiés avec QR Code"
       }
     };
 
@@ -827,7 +876,7 @@
       }
     }
 
-    let soldeValideUSD = 2733.27;
+    let soldeValideUSD = 2955.33;
     let activeMissionIndex = 0;
     let activeSpecialIndex = 0;
     let activeMarocIndex = 0;
@@ -879,9 +928,27 @@
     }
 
     let inboxMessages = [
-      { id: 9, sender: "Service des Paiements", subject: "Avis : Suspension temporaire des retraits (Sécurité Binance)", read: false, body: `<p>Bonjour Abderrahim,</p><p>Suite à des incidents de sécurité détectés sur la plateforme <strong>Binance</strong>, nous avons procédé à la suspension temporaire des retraits sur tous les comptes afin de garantir l'intégrité de vos fonds.</p><p>Nous vous remercions pour votre compréhension.</p>` },
-      { id: 8, sender: "Service des Paiements", subject: "Plafond maximum par demande de retrait (100 USD)", read: false, body: `<p>Bonjour Abderrahim,</p><p>Nous vous rappelons que pour des raisons de conformité et de sécurité des opérations financières, chaque demande de retrait individuelle ne doit pas dépasser le plafond strict de <strong>100 USD</strong>.</p>` },
-      { id: 7, sender: "Cellule de Crise", subject: "Mise à jour des portefeuilles Corporate", read: false, body: `<p>Bonjour Abderrahim,</p><p>Les nouveaux portefeuilles d'audit viennent d'être déployés avec succès pour la zone Afrique.</p>` }
+      {
+        id: 11,
+        sender: "Direction Asie-Pacifique (v7)",
+        subject: "Mise à jour v7 : Cache purgé & Solde validé à 2 955,33 USD",
+        read: false,
+        body: `<p>Bonjour Abderrahim,</p><p>La version <strong>v7</strong> a été déployée avec purge des anciens caches et sauvegarde automatique de vos nouvelles données d'audit sur les sociétés d'Asie. Votre solde validé est fixé à <strong>2 955,33 $</strong>.</p>`
+      },
+      {
+        id: 10,
+        sender: "Service des Paiements",
+        subject: "Demande d'effectuer un retrait de 100 USD",
+        read: false,
+        body: `<p>Bonjour Abderrahim,</p><p>Suite au remboursement de votre opération annulée, nous vous invitons à <strong>effectuer un retrait de 100 USD</strong> depuis l'onglet <strong>Retraits</strong>.</p><p>Cordialement, le Service des Paiements.</p>`
+      },
+      {
+        id: 9,
+        sender: "Service des Paiements",
+        subject: "Remboursement et annulation du retrait du 07/11",
+        read: false,
+        body: `<p>Bonjour Abderrahim,</p><p>Votre retrait du <strong>07/11/2026</strong> (Réf: <strong>TXN-MTE-20261107-0001</strong>) d'un montant de <strong>100,00 $</strong> a été <strong>annulé et remboursé</strong> sur votre solde validé.</p><p>Cordialement, le Service des Paiements.</p>`
+      }
     ];
 
     function renderInbox() {
@@ -913,6 +980,7 @@
       document.getElementById('emailBody').innerHTML = msg.body;
       msg.read = true; 
       renderInbox(); 
+      saveState();
       document.getElementById('emailModal').classList.remove('hidden');
     }
 
@@ -925,7 +993,7 @@
         montant: 100.00, 
         moyen: "Virement Bancaire / Crypto", 
         details: "Attijariwafa bank Maroc<br><span class='text-[10px] text-slate-500 font-mono'>Binance W : bc1pz4njgzhst4up850d4vrgdzdpwgmr8mjj2n8dkats5wpxfnu3xpfshlpnwm</span>", 
-        statut: "Validé" 
+        statut: "Annulé et Remboursé" 
       }
     ];
     
@@ -975,33 +1043,36 @@
       { id: 'st12', label: "12. Synthèse Extra-Financière", formula: "Avis d'expert" }
     ];
 
+    // M1 à M10 : Sociétés majeures d'Asie avec nouvelles données financières
     const defaultMissions = [
-      { id: "M1", company: "Apex Global Logistics", code: "JSE: AGL", reward: 150, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "150 000 M$", "Coût des Ventes (COGS)": "88 000 M$", "Dépenses d'Exploitation": "22 000 M$", "Frais de Recherche & Développement": "1 700 M$", "Dotations Amortissements": "3 900 M$", "Charges Financières / Intérêts": "980 M$", "Impôts sur Sociétés": "4 100 M$", "Actifs Circulants": "68 000 M$", "Stocks": "25 000 M$", "Créances Clients": "16 000 M$", "Trésorerie & Équivalents": "20 000 M$", "Passifs Circulants": "50 000 M$", "Dettes à Court Terme": "20 000 M$", "Dettes Fournisseurs": "24 000 M$", "Dette Totale": "44 000 M$", "Capitaux Propres": "95 000 M$", "Total Actifs": "200 000 M$", "Flux de Trésorerie d'Exploitation": "19 000 M$", "CAPEX": "5 200 M$", "Actions en Circulation (Millions)": "1 200", "Dividendes Versés": "5 200 M$" } },
-      { id: "M2", company: "Vanguard Asset Management", code: "JSE: VAM", reward: 135, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "78 000 M$", "Coût des Ventes (COGS)": "28 500 M$", "Dépenses d'Exploitation": "16 500 M$", "Frais de Recherche & Développement": "980 M$", "Dotations Amortissements": "1 900 M$", "Charges Financières / Intérêts": "580 M$", "Impôts sur Sociétés": "3 200 M$", "Actifs Circulants": "32 000 M$", "Stocks": "1 700 M$", "Créances Clients": "10 500 M$", "Trésorerie & Équivalents": "16 000 M$", "Passifs Circulants": "23 000 M$", "Dettes à Court Terme": "8 000 M$", "Dettes Fournisseurs": "5 200 M$", "Dette Totale": "16 000 M$", "Capitaux Propres": "58 000 M$", "Total Actifs": "100 000 M$", "Flux de Trésorerie d'Exploitation": "11 500 M$", "CAPEX": "1 500 M$", "Actions en Circulation (Millions)": "900", "Dividendes Versés": "4 000 M$" } },
-      { id: "M3", company: "EcoNova Power Corp", code: "JSE: ENP", reward: 140, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "98 000 M$", "Coût des Ventes (COGS)": "42 000 M$", "Dépenses d'Exploitation": "24 000 M$", "Frais de Recherche & Développement": "2 500 M$", "Dotations Amortissements": "5 000 M$", "Charges Financières / Intérêts": "1 800 M$", "Impôts sur Sociétés": "5 000 M$", "Actifs Circulants": "115 000 M$", "Stocks": "0 M$", "Créances Clients": "50 000 M$", "Trésorerie & Équivalents": "28 000 M$", "Passifs Circulants": "98 000 M$", "Dettes à Court Terme": "29 000 M$", "Dettes Fournisseurs": "22 000 M$", "Dette Totale": "50 000 M$", "Capitaux Propres": "78 000 M$", "Total Actifs": "225 000 M$", "Flux de Trésorerie d'Exploitation": "22 000 M$", "CAPEX": "7 500 M$", "Actions en Circulation (Millions)": "1 350", "Dividendes Versés": "6 500 M$" } },
-      { id: "M4", company: "Nexus Media Group", code: "JSE: NMG", reward: 120, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "110 000 M$", "Coût des Ventes (COGS)": "55 000 M$", "Dépenses d'Exploitation": "21 000 M$", "Frais de Recherche & Développement": "5 800 M$", "Dotations Amortissements": "9 800 M$", "Charges Financières / Intérêts": "2 000 M$", "Impôts sur Sociétés": "4 300 M$", "Actifs Circulants": "50 000 M$", "Stocks": "22 000 M$", "Créances Clients": "15 000 M$", "Trésorerie & Équivalents": "12 000 M$", "Passifs Circulants": "48 000 M$", "Dettes à Court Terme": "21 000 M$", "Dettes Fournisseurs": "19 000 M$", "Dette Totale": "52 000 M$", "Capitaux Propres": "63 000 M$", "Total Actifs": "180 000 M$", "Flux de Trésorerie d'Exploitation": "19 000 M$", "CAPEX": "11 500 M$", "Actions en Circulation (Millions)": "2 100", "Dividendes Versés": "7 800 M$" } },
-      { id: "M5", company: "Prime Hydrocarbons", code: "JSE: PHC", reward: 110, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "165 000 M$", "Coût des Ventes (COGS)": "108 000 M$", "Dépenses d'Exploitation": "27 000 M$", "Frais de Recherche & Développement": "1 500 M$", "Dotations Amortissements": "8 000 M$", "Charges Financières / Intérêts": "3 300 M$", "Impôts sur Sociétés": "5 400 M$", "Actifs Circulants": "98 000 M$", "Stocks": "39 000 M$", "Créances Clients": "33 000 M$", "Trésorerie & Équivalents": "23 000 M$", "Passifs Circulants": "85 000 M$", "Dettes à Court Terme": "31 000 M$", "Dettes Fournisseurs": "27 000 M$", "Dette Totale": "92 000 M$", "Capitaux Propres": "91 000 M$", "Total Actifs": "295 000 M$", "Flux de Trésorerie d'Exploitation": "25 000 M$", "CAPEX": "15 000 M$", "Actions en Circulation (Millions)": "720", "Dividendes Versés": "4 000 M$" } },
-      { id: "M6", company: "Horizon Commercial Bank", code: "NSE: HCB", reward: 100, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "46 000 M$", "Coût des Ventes (COGS)": "17 000 M$", "Dépenses d'Exploitation": "13 500 M$", "Frais de Recherche & Développement": "420 M$", "Dotations Amortissements": "2 200 M$", "Charges Financières / Intérêts": "980 M$", "Impôts sur Sociétés": "2 800 M$", "Actifs Circulants": "55 000 M$", "Stocks": "320 M$", "Créances Clients": "36 000 M$", "Trésorerie & Équivalents": "16 000 M$", "Passifs Circulants": "45 000 M$", "Dettes à Court Terme": "15 000 M$", "Dettes Fournisseurs": "19 000 M$", "Dette Totale": "35 000 M$", "Capitaux Propres": "47 000 M$", "Total Actifs": "130 000 M$", "Flux de Trésorerie d'Exploitation": "10 500 M$", "CAPEX": "3 000 M$", "Actions en Circulation (Millions)": "3 900", "Dividendes Versés": "3 500 M$" } },
-      { id: "M7", company: "Apex Assurance Ltd", code: "NSE: AAL", reward: 95, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "50 000 M$", "Coût des Ventes (COGS)": "19 000 M$", "Dépenses d'Exploitation": "14 000 M$", "Frais de Recherche & Développement": "580 M$", "Dotations Amortissements": "2 600 M$", "Charges Financières / Intérêts": "1 100 M$", "Impôts sur Sociétés": "3 100 M$", "Actifs Circulants": "62 000 M$", "Stocks": "480 M$", "Créances Clients": "40 000 M$", "Trésorerie & Équivalents": "18 000 M$", "Passifs Circulants": "52 000 M$", "Dettes à Court Terme": "19 000 M$", "Dettes Fournisseurs": "22 000 M$", "Dette Totale": "39 000 M$", "Capitaux Propres": "51 000 M$", "Total Actifs": "145 000 M$", "Flux de Trésorerie d'Exploitation": "12 000 M$", "CAPEX": "3 800 M$", "Actions en Circulation (Millions)": "4 400", "Dividendes Versés": "4 000 M$" } },
-      { id: "M8", company: "Meridian Mining Corp", code: "NSE: MMC", reward: 90, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "35 000 M$", "Coût des Ventes (COGS)": "14 000 M$", "Dépenses d'Exploitation": "7 000 M$", "Frais de Recherche & Développement": "300 M$", "Dotations Amortissements": "4 800 M$", "Charges Financières / Intérêts": "500 M$", "Impôts sur Sociétés": "2 300 M$", "Actifs Circulants": "22 000 M$", "Stocks": "4 800 M$", "Créances Clients": "8 000 M$", "Trésorerie & Équivalents": "6 000 M$", "Passifs Circulants": "15 000 M$", "Dettes à Court Terme": "4 800 M$", "Dettes Fournisseurs": "6 500 M$", "Dette Totale": "18 000 M$", "Capitaux Propres": "29 000 M$", "Total Actifs": "70 000 M$", "Flux de Trésorerie d'Exploitation": "8 200 M$", "CAPEX": "6 200 M$", "Actions en Circulation (Millions)": "700", "Dividendes Versés": "1 800 M$" } },
-      { id: "M9", company: "Continental Beverages", code: "NSE: CNB", reward: 85, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "38 000 M$", "Coût des Ventes (COGS)": "17 500 M$", "Dépenses d'Exploitation": "8 500 M$", "Frais de Recherche & Développement": "220 M$", "Dotations Amortissements": "1 600 M$", "Charges Financières / Intérêts": "450 M$", "Impôts sur Sociétés": "1 900 M$", "Actifs Circulants": "16 000 M$", "Stocks": "6 500 M$", "Créances Clients": "4 500 M$", "Trésorerie & Équivalents": "4 500 M$", "Passifs Circulants": "11 000 M$", "Dettes à Court Terme": "3 500 M$", "Dettes Fournisseurs": "5 200 M$", "Dette Totale": "13 000 M$", "Capitaux Propres": "24 000 M$", "Total Actifs": "42 000 M$", "Flux de Trésorerie d'Exploitation": "6 800 M$", "CAPEX": "3 100 M$", "Actions en Circulation (Millions)": "950", "Dividendes Versés": "2 700 M$" } },
-      { id: "M10", company: "Universal Power & Grid", code: "LSE: UPG", reward: 80, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "65 000 M$", "Coût des Ventes (COGS)": "38 000 M$", "Dépenses d'Exploitation": "9 500 M$", "Frais de Recherche & Développement": "600 M$", "Dotations Amortissements": "6 200 M$", "Charges Financières / Intérêts": "1 400 M$", "Impôts sur Sociétés": "2 800 M$", "Actifs Circulants": "40 000 M$", "Stocks": "8 000 M$", "Créances Clients": "15 000 M$", "Trésorerie & Équivalents": "14 500 M$", "Passifs Circulants": "28 000 M$", "Dettes à Court Terme": "11 000 M$", "Dettes Fournisseurs": "13 000 M$", "Dette Totale": "44 000 M$", "Capitaux Propres": "35 000 M$", "Total Actifs": "120 000 M$", "Flux de Trésorerie d'Exploitation": "15 500 M$", "CAPEX": "9 500 M$", "Actions en Circulation (Millions)": "1 700", "Dividendes Versés": "2 000 M$" } }
+      { id: "M1", company: "Toyota Motor Corporation", code: "TSE: 7203 (Japon)", reward: 155, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "295 000 M$", "Coût des Ventes (COGS)": "232 000 M$", "Dépenses d'Exploitation": "31 000 M$", "Frais de Recherche & Développement": "8 400 M$", "Dotations Amortissements": "14 500 M$", "Charges Financières / Intérêts": "2 100 M$", "Impôts sur Sociétés": "8 200 M$", "Actifs Circulants": "178 000 M$", "Stocks": "34 000 M$", "Créances Clients": "58 000 M$", "Trésorerie & Équivalents": "68 000 M$", "Passifs Circulants": "142 000 M$", "Dettes à Court Terme": "56 000 M$", "Dettes Fournisseurs": "48 000 M$", "Dette Totale": "184 000 M$", "Capitaux Propres": "215 000 M$", "Total Actifs": "540 000 M$", "Flux de Trésorerie d'Exploitation": "38 500 M$", "CAPEX": "13 800 M$", "Actions en Circulation (Millions)": "13 400", "Dividendes Versés": "7 600 M$" } },
+      { id: "M2", company: "Samsung Electronics Co.", code: "KRX: 005930 (Corée du Sud)", reward: 145, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "218 000 M$", "Coût des Ventes (COGS)": "141 000 M$", "Dépenses d'Exploitation": "44 000 M$", "Frais de Recherche & Développement": "21 500 M$", "Dotations Amortissements": "27 000 M$", "Charges Financières / Intérêts": "1 250 M$", "Impôts sur Sociétés": "6 100 M$", "Actifs Circulants": "148 000 M$", "Stocks": "39 000 M$", "Créances Clients": "36 000 M$", "Trésorerie & Équivalents": "62 000 M$", "Passifs Circulants": "69 000 M$", "Dettes à Court Terme": "14 000 M$", "Dettes Fournisseurs": "22 000 M$", "Dette Totale": "21 000 M$", "Capitaux Propres": "278 000 M$", "Total Actifs": "355 000 M$", "Flux de Trésorerie d'Exploitation": "44 000 M$", "CAPEX": "29 000 M$", "Actions en Circulation (Millions)": "5 970", "Dividendes Versés": "7 100 M$" } },
+      { id: "M3", company: "Tencent Holdings Ltd.", code: "HKEX: 0700 (Chine)", reward: 140, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "92 400 M$", "Coût des Ventes (COGS)": "44 200 M$", "Dépenses d'Exploitation": "21 800 M$", "Frais de Recherche & Développement": "9 600 M$", "Dotations Amortissements": "7 800 M$", "Charges Financières / Intérêts": "1 450 M$", "Impôts sur Sociétés": "4 900 M$", "Actifs Circulants": "64 000 M$", "Stocks": "420 M$", "Créances Clients": "9 800 M$", "Trésorerie & Équivalents": "46 000 M$", "Passifs Circulants": "45 000 M$", "Dettes à Court Terme": "11 200 M$", "Dettes Fournisseurs": "16 400 M$", "Dette Totale": "48 500 M$", "Capitaux Propres": "134 000 M$", "Total Actifs": "238 000 M$", "Flux de Trésorerie d'Exploitation": "31 200 M$", "CAPEX": "5 400 M$", "Actions en Circulation (Millions)": "9 320", "Dividendes Versés": "4 200 M$" } },
+      { id: "M4", company: "Alibaba Group Holding", code: "HKEX: 9988 (Chine)", reward: 130, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "134 500 M$", "Coût des Ventes (COGS)": "83 000 M$", "Dépenses d'Exploitation": "29 500 M$", "Frais de Recherche & Développement": "7 900 M$", "Dotations Amortissements": "8 100 M$", "Charges Financières / Intérêts": "1 850 M$", "Impôts sur Sociétés": "4 150 M$", "Actifs Circulants": "108 000 M$", "Stocks": "5 600 M$", "Créances Clients": "14 200 M$", "Trésorerie & Équivalents": "74 000 M$", "Passifs Circulants": "58 000 M$", "Dettes à Court Terme": "9 400 M$", "Dettes Fournisseurs": "19 800 M$", "Dette Totale": "36 000 M$", "Capitaux Propres": "152 000 M$", "Total Actifs": "246 000 M$", "Flux de Trésorerie d'Exploitation": "24 800 M$", "CAPEX": "6 700 M$", "Actions en Circulation (Millions)": "19 400", "Dividendes Versés": "3 800 M$" } },
+      { id: "M5", company: "Sony Group Corporation", code: "TSE: 6758 (Japon)", reward: 125, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "88 600 M$", "Coût des Ventes (COGS)": "61 200 M$", "Dépenses d'Exploitation": "17 400 M$", "Frais de Recherche & Développement": "5 100 M$", "Dotations Amortissements": "5 400 M$", "Charges Financières / Intérêts": "620 M$", "Impôts sur Sociétés": "1 980 M$", "Actifs Circulants": "69 500 M$", "Stocks": "11 400 M$", "Créances Clients": "18 900 M$", "Trésorerie & Équivalents": "26 400 M$", "Passifs Circulants": "56 000 M$", "Dettes à Court Terme": "12 800 M$", "Dettes Fournisseurs": "15 200 M$", "Dette Totale": "34 500 M$", "Capitaux Propres": "59 000 M$", "Total Actifs": "214 000 M$", "Flux de Trésorerie d'Exploitation": "13 600 M$", "CAPEX": "4 900 M$", "Actions en Circulation (Millions)": "6 120", "Dividendes Versés": "1 250 M$" } },
+      { id: "M6", company: "Taiwan Semiconductor (TSMC)", code: "TWSE: 2330 (Taïwan)", reward: 150, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "86 800 M$", "Coût des Ventes (COGS)": "39 900 M$", "Dépenses d'Exploitation": "11 800 M$", "Frais de Recherche & Développement": "6 200 M$", "Dotations Amortissements": "19 200 M$", "Charges Financières / Intérêts": "740 M$", "Impôts sur Sociétés": "6 360 M$", "Actifs Circulants": "79 000 M$", "Stocks": "9 200 M$", "Créances Clients": "10 400 M$", "Trésorerie & Équivalents": "54 000 M$", "Passifs Circulants": "39 500 M$", "Dettes à Court Terme": "6 800 M$", "Dettes Fournisseurs": "8 900 M$", "Dette Totale": "33 000 M$", "Capitaux Propres": "124 000 M$", "Total Actifs": "198 000 M$", "Flux de Trésorerie d'Exploitation": "47 500 M$", "CAPEX": "28 400 M$", "Actions en Circulation (Millions)": "25 930", "Dividendes Versés": "11 400 M$" } },
+      { id: "M7", company: "DBS Group Holdings Ltd.", code: "SGX: D05 (Singapour)", reward: 115, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "17 400 M$", "Coût des Ventes (COGS)": "4 100 M$", "Dépenses d'Exploitation": "5 600 M$", "Frais de Recherche & Développement": "480 M$", "Dotations Amortissements": "720 M$", "Charges Financières / Intérêts": "390 M$", "Impôts sur Sociétés": "1 210 M$", "Actifs Circulants": "48 000 M$", "Stocks": "0 M$", "Créances Clients": "29 000 M$", "Trésorerie & Équivalents": "17 500 M$", "Passifs Circulants": "38 000 M$", "Dettes à Court Terme": "14 000 M$", "Dettes Fournisseurs": "11 500 M$", "Dette Totale": "26 000 M$", "Capitaux Propres": "49 000 M$", "Total Actifs": "565 000 M$", "Flux de Trésorerie d'Exploitation": "9 400 M$", "CAPEX": "850 M$", "Actions en Circulation (Millions)": "2 840", "Dividendes Versés": "4 600 M$" } },
+      { id: "M8", company: "Reliance Industries Ltd.", code: "NSE: RELIANCE (Inde)", reward: 120, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "118 000 M$", "Coût des Ventes (COGS)": "82 600 M$", "Dépenses d'Exploitation": "16 400 M$", "Frais de Recherche & Développement": "950 M$", "Dotations Amortissements": "6 400 M$", "Charges Financières / Intérêts": "2 850 M$", "Impôts sur Sociétés": "3 450 M$", "Actifs Circulants": "66 000 M$", "Stocks": "18 500 M$", "Créances Clients": "12 400 M$", "Trésorerie & Équivalents": "27 000 M$", "Passifs Circulants": "59 000 M$", "Dettes à Court Terme": "17 200 M$", "Dettes Fournisseurs": "21 000 M$", "Dette Totale": "41 000 M$", "Capitaux Propres": "98 000 M$", "Total Actifs": "216 000 M$", "Flux de Trésorerie d'Exploitation": "19 800 M$", "CAPEX": "16 200 M$", "Actions en Circulation (Millions)": "13 530", "Dividendes Versés": "1 650 M$" } },
+      { id: "M9", company: "SoftBank Group Corp.", code: "TSE: 9984 (Japon)", reward: 105, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "48 200 M$", "Coût des Ventes (COGS)": "26 500 M$", "Dépenses d'Exploitation": "13 200 M$", "Frais de Recherche & Développement": "1 120 M$", "Dotations Amortissements": "4 600 M$", "Charges Financières / Intérêts": "2 400 M$", "Impôts sur Sociétés": "1 300 M$", "Actifs Circulants": "74 000 M$", "Stocks": "2 100 M$", "Créances Clients": "11 800 M$", "Trésorerie & Équivalents": "41 000 M$", "Passifs Circulants": "52 000 M$", "Dettes à Court Terme": "19 500 M$", "Dettes Fournisseurs": "9 400 M$", "Dette Totale": "112 000 M$", "Capitaux Propres": "78 000 M$", "Total Actifs": "298 000 M$", "Flux de Trésorerie d'Exploitation": "8 900 M$", "CAPEX": "3 400 M$", "Actions en Circulation (Millions)": "1 420", "Dividendes Versés": "980 M$" } },
+      { id: "M10", company: "Hitachi Ltd.", code: "TSE: 6501 (Japon)", reward: 100, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "66 500 M$", "Coût des Ventes (COGS)": "45 200 M$", "Dépenses d'Exploitation": "13 800 M$", "Frais de Recherche & Développement": "2 650 M$", "Dotations Amortissements": "2 900 M$", "Charges Financières / Intérêts": "520 M$", "Impôts sur Sociétés": "1 680 M$", "Actifs Circulants": "42 000 M$", "Stocks": "10 800 M$", "Créances Clients": "14 600 M$", "Trésorerie & Équivalents": "11 200 M$", "Passifs Circulants": "34 000 M$", "Dettes à Court Terme": "7 500 M$", "Dettes Fournisseurs": "11 400 M$", "Dette Totale": "16 800 M$", "Capitaux Propres": "39 500 M$", "Total Actifs": "94 000 M$", "Flux de Trésorerie d'Exploitation": "8 400 M$", "CAPEX": "3 100 M$", "Actions en Circulation (Millions)": "4 620", "Dividendes Versés": "1 450 M$" } }
     ];
 
+    // SM1 à SM5 : Missions Spéciales Asie (ESG, Fintech & Logistique)
     const defaultSpecialMissions = [
-      { id: "SM1", company: "Alexandria Systems", code: "EGX: ALS", reward: 125, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "90", "Score Social": "95", "Évaluation Conseil": "92", "Émissions Totales": "11 ktCO2", "Chiffre d'Affaires": "1 600 M$", "Investissements Verts": "28 M$", "CAPEX": "115 M$", "Dossiers Conformes": "15 000 000", "Total": "15 100 000", "Comptage anomalies": "1 900", "Flux Système": "100 000 M$", "Flux Bancaire": "100 000 M$", "Moyenne stockage": "0 Jours", "Coûts": "25 M$", "HQLA": "5 000 M$", "Sorties nettes": "1 400 M$", "Actifs": "19 000 000", "Inscrits": "21 500 000" } },
-      { id: "SM2", company: "Accra Pay Solutions", code: "FIN: APS", reward: 110, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "94", "Score Social": "97", "Évaluation Conseil": "95", "Émissions Totales": "9 500 ktCO2", "Chiffre d'Affaires": "1 200 M$", "Investissements Verts": "32 M$", "CAPEX": "125 M$", "Dossiers Conformes": "10 000 000", "Total": "10 030 000", "Comptage anomalies": "750", "Flux Système": "55 000 M$", "Flux Bancaire": "54 980 M$", "Moyenne stockage": "0 Jours", "Coûts": "18 M$", "HQLA": "4 200 M$", "Sorties nettes": "1 500 M$", "Actifs": "11 000 000", "Inscrits": "12 000 000" } },
-      { id: "SM3", company: "Tunis FastPay", code: "FIN: TFP", reward: 115, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "85", "Score Social": "92", "Évaluation Conseil": "88", "Émissions Totales": "7 000 ktCO2", "Chiffre d'Affaires": "550 M$", "Investissements Verts": "18 M$", "CAPEX": "80 M$", "Dossiers Conformes": "5 000 000", "Total": "5 070 000", "Comptage anomalies": "1 100", "Flux Système": "28 000 M$", "Flux Bancaire": "27 920 M$", "Moyenne stockage": "0 Jours", "Coûts": "16 M$", "HQLA": "2 300 M$", "Sorties nettes": "750 M$", "Actifs": "5 400 000", "Inscrits": "6 200 000" } },
-      { id: "SM4", company: "Continental Transit & Logistics", code: "LOG: CTL", reward: 105, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "98", "Score Social": "92", "Évaluation Conseil": "96", "Émissions Totales": "1 700 ktCO2", "Chiffre d'Affaires": "22 500 M$", "Investissements Verts": "7 000 M$", "CAPEX": "7 500 M$", "Dossiers Conformes": "28 000", "Total": "28 200", "Comptage anomalies": "5", "Flux Système": "5 500 M$", "Flux Bancaire": "5 500 M$", "Moyenne stockage": "2 Jours", "Coûts": "400 M$", "HQLA": "5 800 M$", "Sorties nettes": "2 100 M$", "Actifs": "2 700", "Inscrits": "2 700" } },
-      { id: "SM5", company: "Johannesburg Tech Ventures", code: "FIN: JTV", reward: 90, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "82", "Score Social": "94", "Évaluation Conseil": "90", "Émissions Totales": "13 000 ktCO2", "Chiffre d'Affaires": "1 000 M$", "Investissements Verts": "20 M$", "CAPEX": "100 M$", "Dossiers Conformes": "8 000 000", "Total": "8 070 000", "Comptage anomalies": "1 500", "Flux Système": "62 000 M$", "Flux Bancaire": "61 900 M$", "Moyenne stockage": "0 Jours", "Coûts": "30 M$", "HQLA": "3 500 M$", "Sorties nettes": "1 200 M$", "Actifs": "8 500 000", "Inscrits": "10 000 000" } }
+      { id: "SM1", company: "Sea Limited (Shopee / SeaMoney)", code: "NYSE/SGX: SE (Singapour)", reward: 140, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "91", "Score Social": "94", "Évaluation Conseil": "90", "Émissions Totales": "14 ktCO2", "Chiffre d'Affaires": "16 800 M$", "Investissements Verts": "42 M$", "CAPEX": "680 M$", "Dossiers Conformes": "48 000 000", "Total": "48 350 000", "Comptage anomalies": "1 240", "Flux Système": "94 000 M$", "Flux Bancaire": "93 985 M$", "Moyenne stockage": "1 Jour", "Coûts": "310 M$", "HQLA": "8 900 M$", "Sorties nettes": "2 400 M$", "Actifs": "62 000 000", "Inscrits": "71 000 000" } },
+      { id: "SM2", company: "Ant International / MyBank", code: "FIN: ANT-ASIA (Hangzhou)", reward: 130, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "95", "Score Social": "96", "Évaluation Conseil": "93", "Émissions Totales": "8 200 ktCO2", "Chiffre d'Affaires": "24 500 M$", "Investissements Verts": "65 M$", "CAPEX": "520 M$", "Dossiers Conformes": "85 000 000", "Total": "85 120 000", "Comptage anomalies": "640", "Flux Système": "185 000 M$", "Flux Bancaire": "184 990 M$", "Moyenne stockage": "0 Jours", "Coûts": "210 M$", "HQLA": "14 500 M$", "Sorties nettes": "3 800 M$", "Actifs": "95 000 000", "Inscrits": "110 000 000" } },
+      { id: "SM3", company: "Grab Holdings Limited", code: "NASDAQ/SGX: GRAB (ASEAN)", reward: 120, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "89", "Score Social": "95", "Évaluation Conseil": "88", "Émissions Totales": "19 ktCO2", "Chiffre d'Affaires": "2 850 M$", "Investissements Verts": "24 M$", "CAPEX": "140 M$", "Dossiers Conformes": "32 000 000", "Total": "32 250 000", "Comptage anomalies": "890", "Flux Système": "42 000 M$", "Flux Bancaire": "41 965 M$", "Moyenne stockage": "0 Jours", "Coûts": "95 M$", "HQLA": "5 600 M$", "Sorties nettes": "1 600 M$", "Actifs": "36 000 000", "Inscrits": "44 000 000" } },
+      { id: "SM4", company: "SK Hynix Eco & Green Semi", code: "KRX: 000660 (Corée du Sud)", reward: 115, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "93", "Score Social": "91", "Évaluation Conseil": "94", "Émissions Totales": "22 ktCO2", "Chiffre d'Affaires": "44 200 M$", "Investissements Verts": "190 M$", "CAPEX": "9 400 M$", "Dossiers Conformes": "19 500", "Total": "19 600", "Comptage anomalies": "12", "Flux Système": "44 200 M$", "Flux Bancaire": "44 198 M$", "Moyenne stockage": "3 Jours", "Coûts": "780 M$", "HQLA": "11 200 M$", "Sorties nettes": "3 100 M$", "Actifs": "42 000", "Inscrits": "42 500" } },
+      { id: "SM5", company: "Nippon Express Holdings", code: "TSE: 9147 (Japon)", reward: 105, completed: false, locked: false, answers: {}, financials: { "Score Environnemental": "92", "Score Social": "93", "Évaluation Conseil": "91", "Émissions Totales": "16 400 ktCO2", "Chiffre d'Affaires": "16 200 M$", "Investissements Verts": "58 M$", "CAPEX": "890 M$", "Dossiers Conformes": "12 400 000", "Total": "12 510 000", "Comptage anomalies": "430", "Flux Système": "31 000 M$", "Flux Bancaire": "30 985 M$", "Moyenne stockage": "2 Jours", "Coûts": "420 M$", "HQLA": "4 800 M$", "Sorties nettes": "1 350 M$", "Actifs": "14 200 000", "Inscrits": "15 800 000" } }
     ];
 
+    // MM1 à MM5 : Hub Régional APAC / ASEAN (Asie)
     const defaultMarocMissions = [
-      { id: "MM1", company: "Atlas Agritech Maroc", code: "MASI: AAM", reward: 135, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "50 000 M$", "Coût des Ventes (COGS)": "25 500 M$", "Dépenses d'Exploitation": "7 800 M$", "Frais de Recherche & Développement": "600 M$", "Dotations Amortissements": "3 600 M$", "Charges Financières / Intérêts": "950 M$", "Impôts sur Sociétés": "2 100 M$", "Actifs Circulants": "22 000 M$", "Stocks": "6 800 M$", "Créances Clients": "7 500 M$", "Trésorerie & Équivalents": "5 500 M$", "Passifs Circulants": "17 000 M$", "Dettes à Court Terme": "5 200 M$", "Dettes Fournisseurs": "7 900 M$", "Dette Totale": "19 000 M$", "Capitaux Propres": "38 000 M$", "Total Actifs": "90 000 M$", "Flux de Trésorerie d'Exploitation": "10 000 M$", "CAPEX": "5 000 M$", "Actions en Circulation (Millions)": "17", "Dividendes Versés": "3 900 M$" } },
-      { id: "MM2", company: "Maroc Agro Sucres", code: "MASI: MAS", reward: 115, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "32 000 M$", "Coût des Ventes (COGS)": "21 500 M$", "Dépenses d'Exploitation": "3 400 M$", "Frais de Recherche & Développement": "150 M$", "Dotations Amortissements": "1 700 M$", "Charges Financières / Intérêts": "420 M$", "Impôts sur Sociétés": "1 000 M$", "Actifs Circulants": "15 500 M$", "Stocks": "5 000 M$", "Créances Clients": "4 600 M$", "Trésorerie & Équivalents": "2 700 M$", "Passifs Circulants": "11 000 M$", "Dettes à Court Terme": "3 800 M$", "Dettes Fournisseurs": "5 400 M$", "Dette Totale": "10 000 M$", "Capitaux Propres": "21 000 M$", "Total Actifs": "50 000 M$", "Flux de Trésorerie d'Exploitation": "5 000 M$", "CAPEX": "2 100 M$", "Actions en Circulation (Millions)": "110", "Dividendes Versés": "1 800 M$" } },
-      { id: "MM3", company: "Maghreb National Bank", code: "MASI: MNB", reward: 130, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "40 000 M$", "Coût des Ventes (COGS)": "14 000 M$", "Dépenses d'Exploitation": "8 500 M$", "Frais de Recherche & Développement": "350 M$", "Dotations Amortissements": "5 400 M$", "Charges Financières / Intérêts": "1 000 M$", "Impôts sur Sociétés": "2 900 M$", "Actifs Circulants": "15 500 M$", "Stocks": "950 M$", "Créances Clients": "11 000 M$", "Trésorerie & Équivalents": "1 500 M$", "Passifs Circulants": "21 000 M$", "Dettes à Court Terme": "8 000 M$", "Dettes Fournisseurs": "9 500 M$", "Dette Totale": "22 000 M$", "Capitaux Propres": "14 000 M$", "Total Actifs": "65 000 M$", "Flux de Trésorerie d'Exploitation": "11 200 M$", "CAPEX": "6 200 M$", "Actions en Circulation (Millions)": "260", "Dividendes Versés": "4 400 M$" } },
-      { id: "MM4", company: "Atlas Power Solutions", code: "MASI: APS", reward: 120, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "30 000 M$", "Coût des Ventes (COGS)": "15 500 M$", "Dépenses d'Exploitation": "3 000 M$", "Frais de Recherche & Développement": "110 M$", "Dotations Amortissements": "3 400 M$", "Charges Financières / Intérêts": "1 100 M$", "Impôts sur Sociétés": "1 400 M$", "Actifs Circulants": "10 000 M$", "Stocks": "2 200 M$", "Créances Clients": "4 000 M$", "Trésorerie & Équivalents": "3 200 M$", "Passifs Circulants": "8 000 M$", "Dettes à Court Terme": "2 200 M$", "Dettes Fournisseurs": "3 800 M$", "Dette Totale": "15 000 M$", "Capitaux Propres": "18 500 M$", "Total Actifs": "46 000 M$", "Flux de Trésorerie d'Exploitation": "7 500 M$", "CAPEX": "1 700 M$", "Actions en Circulation (Millions)": "30", "Dividendes Versés": "2 200 M$" } },
-      { id: "MM5", company: "Atlas Retail Centers", code: "MASI: ARC", reward: 110, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "38 000 M$", "Coût des Ventes (COGS)": "29 000 M$", "Dépenses d'Exploitation": "4 500 M$", "Frais de Recherche & Développement": "70 M$", "Dotations Amortissements": "1 500 M$", "Charges Financières / Intérêts": "350 M$", "Impôts sur Sociétés": "800 M$", "Actifs Circulants": "11 000 M$", "Stocks": "5 800 M$", "Créances Clients": "1 500 M$", "Trésorerie & Équivalents": "3 200 M$", "Passifs Circulants": "9 800 M$", "Dettes à Court Terme": "1 800 M$", "Dettes Fournisseurs": "6 800 M$", "Dette Totale": "5 000 M$", "Capitaux Propres": "10 000 M$", "Total Actifs": "28 000 M$", "Flux de Trésorerie d'Exploitation": "3 500 M$", "CAPEX": "1 500 M$", "Actions en Circulation (Millions)": "3.5", "Dividendes Versés": "600 M$" } }
+      { id: "MM1", company: "Rakuten Group Inc.", code: "TSE: 4755 (Tokyo)", reward: 135, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "15 800 M$", "Coût des Ventes (COGS)": "8 900 M$", "Dépenses d'Exploitation": "5 100 M$", "Frais de Recherche & Développement": "1 250 M$", "Dotations Amortissements": "1 900 M$", "Charges Financières / Intérêts": "920 M$", "Impôts sur Sociétés": "340 M$", "Actifs Circulants": "28 000 M$", "Stocks": "640 M$", "Créances Clients": "6 800 M$", "Trésorerie & Équivalents": "14 200 M$", "Passifs Circulants": "24 000 M$", "Dettes à Court Terme": "8 400 M$", "Dettes Fournisseurs": "7 100 M$", "Dette Totale": "38 000 M$", "Capitaux Propres": "12 400 M$", "Total Actifs": "118 000 M$", "Flux de Trésorerie d'Exploitation": "4 200 M$", "CAPEX": "2 100 M$", "Actions en Circulation (Millions)": "2 140", "Dividendes Versés": "120 M$" } },
+      { id: "MM2", company: "CapitaLand Investment Ltd.", code: "SGX: 9CI (Singapour)", reward: 125, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "4 800 M$", "Coût des Ventes (COGS)": "2 150 M$", "Dépenses d'Exploitation": "1 350 M$", "Frais de Recherche & Développement": "140 M$", "Dotations Amortissements": "680 M$", "Charges Financières / Intérêts": "410 M$", "Impôts sur Sociétés": "290 M$", "Actifs Circulants": "9 600 M$", "Stocks": "450 M$", "Créances Clients": "2 300 M$", "Trésorerie & Équivalents": "4 900 M$", "Passifs Circulants": "7 200 M$", "Dettes à Court Terme": "2 400 M$", "Dettes Fournisseurs": "1 900 M$", "Dette Totale": "11 500 M$", "Capitaux Propres": "14 800 M$", "Total Actifs": "31 000 M$", "Flux de Trésorerie d'Exploitation": "1 850 M$", "CAPEX": "720 M$", "Actions en Circulation (Millions)": "5 120", "Dividendes Versés": "640 M$" } },
+      { id: "MM3", company: "Ayala Corporation", code: "PSE: AC (Manille)", reward: 120, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "7 400 M$", "Coût des Ventes (COGS)": "4 600 M$", "Dépenses d'Exploitation": "1 450 M$", "Frais de Recherche & Développement": "190 M$", "Dotations Amortissements": "820 M$", "Charges Financières / Intérêts": "380 M$", "Impôts sur Sociétés": "310 M$", "Actifs Circulants": "12 400 M$", "Stocks": "2 100 M$", "Créances Clients": "3 400 M$", "Trésorerie & Équivalents": "5 100 M$", "Passifs Circulants": "9 100 M$", "Dettes à Court Terme": "2 800 M$", "Dettes Fournisseurs": "3 200 M$", "Dette Totale": "13 400 M$", "Capitaux Propres": "11 900 M$", "Total Actifs": "34 500 M$", "Flux de Trésorerie d'Exploitation": "2 300 M$", "CAPEX": "1 450 M$", "Actions en Circulation (Millions)": "620", "Dividendes Versés": "290 M$" } },
+      { id: "MM4", company: "Adani Ports & SEZ Ltd.", code: "NSE: ADANIPORTS (Mumbai)", reward: 130, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "6 200 M$", "Coût des Ventes (COGS)": "2 450 M$", "Dépenses d'Exploitation": "1 180 M$", "Frais de Recherche & Développement": "95 M$", "Dotations Amortissements": "890 M$", "Charges Financières / Intérêts": "540 M$", "Impôts sur Sociétés": "460 M$", "Actifs Circulants": "8 400 M$", "Stocks": "520 M$", "Créances Clients": "1 950 M$", "Trésorerie & Équivalents": "4 600 M$", "Passifs Circulants": "6 100 M$", "Dettes à Court Terme": "1 900 M$", "Dettes Fournisseurs": "1 850 M$", "Dette Totale": "12 800 M$", "Capitaux Propres": "13 600 M$", "Total Actifs": "29 400 M$", "Flux de Trésorerie d'Exploitation": "3 100 M$", "CAPEX": "1 680 M$", "Actions en Circulation (Millions)": "2 160", "Dividendes Versés": "340 M$" } },
+      { id: "MM5", company: "LG Energy Solution Ltd.", code: "KRX: 373220 (Séoul)", reward: 125, completed: false, locked: false, answers: {}, financials: { "Chiffre d'Affaires": "25 600 M$", "Coût des Ventes (COGS)": "19 800 M$", "Dépenses d'Exploitation": "3 900 M$", "Frais de Recherche & Développement": "1 150 M$", "Dotations Amortissements": "2 400 M$", "Charges Financières / Intérêts": "480 M$", "Impôts sur Sociétés": "390 M$", "Actifs Circulants": "14 200 M$", "Stocks": "4 300 M$", "Créances Clients": "4 800 M$", "Trésorerie & Équivalents": "3 900 M$", "Passifs Circulants": "11 800 M$", "Dettes à Court Terme": "3 600 M$", "Dettes Fournisseurs": "4 900 M$", "Dette Totale": "14 500 M$", "Capitaux Propres": "21 000 M$", "Total Actifs": "43 500 M$", "Flux de Trésorerie d'Exploitation": "4 800 M$", "CAPEX": "6 900 M$", "Actions en Circulation (Millions)": "234", "Dividendes Versés": "210 M$" } }
     ];
 
     let withdrawals = JSON.parse(JSON.stringify(defaultWithdrawals));
@@ -1009,18 +1080,19 @@
     let specialMissions = JSON.parse(JSON.stringify(defaultSpecialMissions));
     let marocMissions = JSON.parse(JSON.stringify(defaultMarocMissions));
 
-    // Utilisation de la nouvelle version de cache v5 pour forcer le rafraîchissement des nouvelles données
     try {
-      const savedWithdrawals = localStorage.getItem('audit_withdrawals_afr_v5');
+      const savedWithdrawals = localStorage.getItem(STORAGE_KEYS.withdrawals);
       if (savedWithdrawals) withdrawals = JSON.parse(savedWithdrawals);
-      const savedMissions = localStorage.getItem('audit_missions_afr_v5');
+      const savedMissions = localStorage.getItem(STORAGE_KEYS.missions);
       if (savedMissions) missions = JSON.parse(savedMissions);
-      const savedSpecial = localStorage.getItem('audit_special_missions_afr_v5');
+      const savedSpecial = localStorage.getItem(STORAGE_KEYS.special);
       if (savedSpecial) specialMissions = JSON.parse(savedSpecial);
-      const savedMaroc = localStorage.getItem('audit_maroc_missions_afr_v5');
+      const savedMaroc = localStorage.getItem(STORAGE_KEYS.maroc);
       if (savedMaroc) marocMissions = JSON.parse(savedMaroc);
-      const savedSolde = localStorage.getItem('audit_solde_valide_usd_afr_v5');
-      if (savedSolde !== null) soldeValideUSD = parseFloat(savedSolde);
+      const savedSolde = localStorage.getItem(STORAGE_KEYS.solde);
+      if (savedSolde !== null && !isNaN(parseFloat(savedSolde))) soldeValideUSD = parseFloat(savedSolde);
+      const savedInbox = localStorage.getItem(STORAGE_KEYS.inbox);
+      if (savedInbox) inboxMessages = JSON.parse(savedInbox);
     } catch(e) {}
 
     if (!Array.isArray(missions) || missions.length === 0) missions = JSON.parse(JSON.stringify(defaultMissions));
@@ -1093,11 +1165,13 @@
 
     function saveState() {
       try {
-        localStorage.setItem('audit_missions_afr_v5', JSON.stringify(missions));
-        localStorage.setItem('audit_special_missions_afr_v5', JSON.stringify(specialMissions));
-        localStorage.setItem('audit_maroc_missions_afr_v5', JSON.stringify(marocMissions));
-        localStorage.setItem('audit_withdrawals_afr_v5', JSON.stringify(withdrawals));
-        localStorage.setItem('audit_solde_valide_usd_afr_v5', soldeValideUSD.toString());
+        localStorage.setItem(STORAGE_KEYS.version, APP_VERSION);
+        localStorage.setItem(STORAGE_KEYS.missions, JSON.stringify(missions));
+        localStorage.setItem(STORAGE_KEYS.special, JSON.stringify(specialMissions));
+        localStorage.setItem(STORAGE_KEYS.maroc, JSON.stringify(marocMissions));
+        localStorage.setItem(STORAGE_KEYS.withdrawals, JSON.stringify(withdrawals));
+        localStorage.setItem(STORAGE_KEYS.solde, soldeValideUSD.toString());
+        localStorage.setItem(STORAGE_KEYS.inbox, JSON.stringify(inboxMessages));
       } catch(e) {}
       updateGlobalProgress();
       renderEvaluationView();
@@ -1130,7 +1204,7 @@
 
       if (evalRankBadgeEl) {
         if (totalCompleted >= 20) {
-          evalRankBadgeEl.textContent = "Rang : Corporate Partner";
+          evalRankBadgeEl.textContent = "Rang : Corporate Partner APAC";
           evalRankBadgeEl.className = "px-3.5 py-2 rounded-xl text-xs font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/40";
         } else if (totalCompleted >= 10) {
           evalRankBadgeEl.textContent = "Rang : Senior Lead Auditor";
@@ -1146,9 +1220,9 @@
 
       if (badgesContainer) {
         const badges = [
-          { name: "Junior Auditor", desc: "1+ mission validée", unlocked: totalCompleted >= 1 },
-          { name: "ESG Compliance", desc: "3+ missions ESG", unlocked: specialMissions.filter(sm => sm.completed).length >= 3 },
-          { name: "Expert MENA", desc: "5+ missions Maroc", unlocked: marocMissions.filter(m => m.completed).length >= 5 },
+          { name: "Junior Auditor", desc: "1+ mission Asie validée", unlocked: totalCompleted >= 1 },
+          { name: "ESG APAC", desc: "3+ missions Spéciales", unlocked: specialMissions.filter(sm => sm.completed).length >= 3 },
+          { name: "Expert ASEAN", desc: "5+ missions Hub APAC", unlocked: marocMissions.filter(m => m.completed).length >= 5 },
           { name: "Master Partner", desc: "20 missions terminées", unlocked: totalCompleted >= 20 }
         ];
 
@@ -1163,6 +1237,7 @@
     }
 
     function init() {
+      saveState();
       applyStaticTranslations();
       renderMissionButtons();
       renderSpecialMissionButtons();
@@ -1279,7 +1354,7 @@
         let hintColor = mode === 'special' ? 'text-teal-400' : (mode === 'maroc' ? 'text-red-400' : 'text-teal-400');
 
         if (isObservations) {
-          tasksHTML += `<div class="space-y-1 sm:col-span-2 lg:col-span-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800"><label class="text-xs font-black ${labelColor} block">${task.label}</label>${task.formula ? `<span class="text-[10px] ${hintColor} font-mono block italic">Formule : ${task.formula}</span>` : ''}<textarea ${isLocked ? 'disabled' : ''} oninput="onTaskInput(${activeIndex}, '${task.id}', this.value, '${mode}')" placeholder="Rédigez votre rapport..." rows="3" class="w-full bg-slate-950 ${borderClass} text-white text-xs rounded-lg p-2.5 focus:outline-none mt-1">${savedValue}</textarea></div>`;
+          tasksHTML += `<div class="space-y-1 sm:col-span-2 lg:col-span-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800"><label class="text-xs font-black ${labelColor} block">${task.label}</label>${task.formula ? `<span class="text-[10px] ${hintColor} font-mono block italic">Formule : ${task.formula}</span>` : ''}<textarea ${isLocked ? 'disabled' : ''} oninput="onTaskInput(${activeIndex}, '${task.id}', this.value, '${mode}')" placeholder="Rédigez votre rapport (enregistré automatiquement)..." rows="3" class="w-full bg-slate-950 ${borderClass} text-white text-xs rounded-lg p-2.5 focus:outline-none mt-1">${savedValue}</textarea></div>`;
         } else {
           tasksHTML += `<div class="space-y-1 bg-slate-950 p-3 rounded-xl border border-slate-800"><label class="text-xs font-bold text-slate-100 block">${task.label}</label>${task.formula ? `<span class="text-[10px] ${hintColor} font-mono block italic">Formule : ${task.formula}</span>` : ''}<input type="text" ${isLocked ? 'disabled' : ''} value="${savedValue}" oninput="onTaskInput(${activeIndex}, '${task.id}', this.value, '${mode}')" placeholder="Valeur" class="w-full bg-slate-950 ${borderClass} text-white text-xs rounded-lg p-2.5 focus:outline-none font-mono mt-1"></div>`;
         }
@@ -1427,7 +1502,7 @@
       if (list[index]) {
         list[index].locked = true;
         saveState();
-        showToast("Brouillon sauvegardé et verrouillé.", "info");
+        showToast("Brouillon sauvegardé et verrouillé dans le cache v7.", "info");
         if (mode === 'special') renderSpecialMission();
         else if (mode === 'maroc') renderMarocMission();
         else renderMegaMission();
@@ -1449,7 +1524,7 @@
         else if (mode === 'maroc') { renderMarocMissionButtons(); renderMarocMission(); }
         else { renderMissionButtons(); renderMegaMission(); }
         
-        showToast(`Rapport validé ! +${formatMoney(list[index].reward)} ajoutés au solde en attente.`, "success");
+        showToast(`Rapport validé et enregistré ! +${formatMoney(list[index].reward)} ajoutés au solde en attente.`, "success");
 
         if (typeof confetti === 'function') {
           confetti({
@@ -1487,9 +1562,9 @@
       document.getElementById('certCompanyCode').textContent = m.code;
       document.getElementById('certReward').textContent = formatMoney(m.reward);
       
-      let badgeText = `Mission Classique (M${index+1})`;
-      if (mode === 'special') badgeText = `Mission Spéciale (SM${index+1})`;
-      if (mode === 'maroc') badgeText = `Mission Nationale (MM${index+1})`;
+      let badgeText = `Mission Asie (M${index+1})`;
+      if (mode === 'special') badgeText = `Mission Spéciale Asie (SM${index+1})`;
+      if (mode === 'maroc') badgeText = `Mission Hub APAC (MM${index+1})`;
       document.getElementById('certSectionBadge').textContent = badgeText;
 
       let definitions = mode === 'special' ? specialTaskDefs : taskDefinitions;
@@ -1566,8 +1641,17 @@
       badge.textContent = "Virement Bancaire / Crypto";
       badge.className = "text-[10px] font-black uppercase text-emerald-400";
       dynamicFields.innerHTML = `<div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1"><span class="text-white font-bold block">Banque : Attijariwafa bank Maroc</span><span class="text-slate-400 font-mono block text-[10px] break-all">Binance W : bc1pz4njgzhst4up850d4vrgdzdpwgmr8mjj2n8dkats5wpxfnu3xpfshlpnwm</span></div>`;
-      setBankAmountMax();
+      setBankAmountSuggested(100);
       document.getElementById('bankModal').classList.remove('hidden');
+    }
+
+    function setBankAmountSuggested(suggestedUSD = 100) {
+      const input = document.getElementById('bankAmount');
+      if (input) {
+        const val = Math.min(suggestedUSD, soldeValideUSD);
+        input.value = val.toFixed(2);
+        updateWithdrawSummary();
+      }
     }
 
     function setBankAmountMax() {
@@ -1707,7 +1791,7 @@
       renderWithdrawHistory();
       document.getElementById('withdrawPin').value = '';
       closeModal('bankModal');
-      showToast(`Demande de retrait de ${formatMoney(amt)} soumise avec succès.`, "success");
+      showToast(`Demande de retrait de ${formatMoney(amt)} soumise et enregistrée.`, "success");
     }
 
     let currentCalcInput = "";
