@@ -202,13 +202,30 @@
           <span><span class="text-emerald-400">▲ NASDAQ: NVDA (NVIDIA)</span> +3.42%</span>
           <span><span class="text-emerald-400">▲ NASDAQ: AMZN (Amazon)</span> +1.67%</span>
           <span><span class="text-emerald-400">▲ NYSE: JPM (JPMorgan Chase)</span> +1.28%</span>
-          <span><span class="text-amber-400">⚠️ FLASH US:</span> Sauvegarde automatique locale active pour vos saisies.</span>
+          <span><span class="text-amber-400">⚠️ FLASH US:</span> Retraits suspendus jusqu'au 01/01/2027 (max 500 USD / opération dès cette date).</span>
         </div>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-4 sm:mt-6 flex-1 w-full relative z-10 space-y-6">
+
+    <!-- NOTIFICATION : BLOCAGE DES RETRAITS BINANCE JUSQU'AU 01/01/2027 -->
+    <div id="binanceSecurityBanner" class="bg-gradient-to-r from-amber-950/60 via-rose-950/30 to-slate-900/95 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="flex items-center gap-3.5 text-left rtl:text-right relative z-10">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0 text-xl font-black shadow-inner">
+          🛡️
+        </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-black text-white">Notification de Sécurité : Retraits bloqués jusqu'au 01/01/2027</h2>
+          <p class="text-xs text-slate-300 mt-0.5">En raison de problèmes de sécurité au niveau de <strong class="text-amber-300">Binance</strong>, tous les retraits sont bloqués jusqu'au <strong class="text-white">01/01/2027</strong>. À compter de cette date, vous pourrez retirer jusqu'à <strong class="text-emerald-400">500 USD par opération</strong>.</p>
+        </div>
+      </div>
+      <button type="button" onclick="switchTab('inbox')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 relative z-10 text-center transition active:scale-95">
+        Voir l'Inbox
+      </button>
+    </div>
 
     <div class="bg-slate-900/90 backdrop-blur-xl p-3.5 rounded-2xl border border-slate-800 shadow-xl space-y-2" id="globalProgressContainer">
       <div class="flex justify-between items-center text-xs font-black">
@@ -427,6 +444,22 @@
     </div>
 
     <div id="transactionsView" class="hidden space-y-4">
+      <!-- NOTIFICATION : BLOCAGE DES RETRAITS BINANCE JUSQU'AU 01/01/2027 -->
+      <div class="bg-gradient-to-r from-amber-950/60 via-rose-950/30 to-slate-900/95 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl mb-4">
+        <div class="flex items-center gap-3.5 text-left rtl:text-right">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0 text-xl font-black shadow-inner">
+            🛡️
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-white">Notification : Retraits bloqués jusqu'au 01/01/2027</h3>
+            <p class="text-xs text-slate-300 mt-0.5">Suite à des problèmes de sécurité au niveau de <strong>Binance</strong>, les retraits sont bloqués jusqu'au <strong>01/01/2027</strong> (plafond de <strong>500 USD par opération</strong> à partir de cette date).</p>
+          </div>
+        </div>
+        <button type="button" onclick="switchTab('inbox')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 text-center transition active:scale-95">
+          Détails Inbox
+        </button>
+      </div>
+
       <div class="bg-slate-900/90 backdrop-blur-xl p-4 rounded-2xl border border-slate-800 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
           <h2 class="text-sm sm:text-lg font-black text-white flex items-center gap-2">
@@ -896,6 +929,13 @@
 
     let inboxMessages = [
       {
+        id: 12,
+        sender: "Service de Sécurité & Paiements",
+        subject: "Blocage temporaire des retraits (Binance) jusqu'au 01/01/2027",
+        read: false,
+        body: `<p>Bonjour Abderrahim,</p><p>En raison de <strong>problèmes de sécurité au niveau de Binance</strong>, nous avons décidé de <strong>bloquer tous les retraits jusqu'au 01/01/2027</strong>.</p><p>À compter du <strong>01/01/2027</strong>, vous pourrez retirer jusqu'à <strong>500 USD par opération</strong>.</p><p>Cordialement, l'Équipe de Sécurité et des Paiements.</p>`
+      },
+      {
         id: 11,
         sender: "Direction États-Unis (v7)",
         subject: "Mise à jour v7 : Cache purgé & Solde validé à 3 144,33 USD",
@@ -1052,7 +1092,21 @@
       const savedSolde = localStorage.getItem(STORAGE_KEYS.solde);
       if (savedSolde !== null && !isNaN(parseFloat(savedSolde))) soldeValideUSD = parseFloat(savedSolde);
       const savedInbox = localStorage.getItem(STORAGE_KEYS.inbox);
-      if (savedInbox) inboxMessages = JSON.parse(savedInbox);
+      if (savedInbox) {
+        const parsedInbox = JSON.parse(savedInbox);
+        if (Array.isArray(parsedInbox) && parsedInbox.length > 0) {
+          inboxMessages = parsedInbox;
+          if (!inboxMessages.some(m => m.id === 12)) {
+            inboxMessages.unshift({
+              id: 12,
+              sender: "Service de Sécurité & Paiements",
+              subject: "Blocage temporaire des retraits (Binance) jusqu'au 01/01/2027",
+              read: false,
+              body: `<p>Bonjour Abderrahim,</p><p>En raison de <strong>problèmes de sécurité au niveau de Binance</strong>, nous avons décidé de <strong>bloquer tous les retraits jusqu'au 01/01/2027</strong>.</p><p>À compter du <strong>01/01/2027</strong>, vous pourrez retirer jusqu'à <strong>500 USD par opération</strong>.</p><p>Cordialement, l'Équipe de Sécurité et des Paiements.</p>`
+            });
+          }
+        }
+      }
     } catch(e) {}
 
     if (!Array.isArray(missions) || missions.length === 0) missions = JSON.parse(JSON.stringify(defaultMissions));
